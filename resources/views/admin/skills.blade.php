@@ -1,115 +1,94 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>CRUD Skills</title>
-    <style>
-        body { background-color: #0b0f1a; color: white; font-family: sans-serif; margin: 0; padding: 0; }
-        
-        /* Navigasi Utama: Teks Putih Abu-abu, Hover Hijau */
-        .admin-nav { background-color: #111827; border-bottom: 2px solid #22c55e; padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; }
-        .nav-links { display: flex; gap: 25px; }
-        .nav-links a { color: #a1a1aa; font-weight: bold; text-decoration: none; font-size: 15px; }
-        .nav-links a:hover { color: #22c55e; }
-        .logout-btn { background: none; border: 1px solid #ef4444; color: #ef4444; padding: 5px 12px; border-radius: 4px; cursor: pointer; }
-        .logout-btn:hover { background-color: #ef4444; color: white; }
+@extends('layouts.admin')
 
-        .container { padding: 40px; max-w: 1000px; margin: 0 auto; }
-        h1 { color: #22c55e; margin-top: 0; }
-        
-        /* Form Box Tema Hijau */
-        .form-box { background-color: #111827; border: 1px solid #22c55e; padding: 20px; border-radius: 6px; margin-bottom: 30px; }
-        .form-title { font-weight: bold; color: #22c55e; margin-bottom: 15px; font-size: 14px; text-transform: uppercase; }
-        .form-group { margin-bottom: 15px; display: inline-block; margin-right: 15px; }
-        .form-group label { display: block; margin-bottom: 5px; font-size: 14px; color: #a1a1aa; }
-        .form-group input, .form-group select { padding: 8px; background-color: #1f2937; border: 1px solid #4b5563; color: white; border-radius: 4px; width: 200px; }
-        .btn-submit { padding: 9px 20px; background-color: #22c55e; border: none; color: black; font-weight: bold; border-radius: 4px; cursor: pointer; }
-        .btn-submit:hover { background-color: #16a34a; }
+@section('title', 'Kelola Skills')
+@section('heading', 'Kelola Skills')
+@section('subheading', 'Tambah, ubah, atau hapus hard skill dan soft skill beserta persentasenya.')
 
-        /* Tabel Data Tema Hijau */
-        table { width: 100%; border-collapse: collapse; background-color: #111827; border: 1px solid #374151; }
-        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #374151; vertical-align: middle; }
-        th { background-color: #1f2937; color: #22c55e; }
-        
-        .table-input { padding: 6px; background-color: #1f2937; border: 1px solid #4b5563; color: white; border-radius: 4px; width: 90%; }
-        .table-select { padding: 6px; background-color: #1f2937; border: 1px solid #4b5563; color: white; border-radius: 4px; width: 95%; }
-        
-        .btn-save { background-color: #22c55e; border: none; color: black; padding: 5px 10px; font-weight: bold; border-radius: 4px; cursor: pointer; font-size: 12px; }
-        .btn-save:hover { background-color: #16a34a; }
-        .btn-delete { color: #ef4444; text-decoration: none; font-weight: bold; font-size: 13px; margin-left: 10px; }
-        .btn-delete:hover { text-decoration: underline; }
-    </style>
-</head>
-<body>
-
-    <nav class="admin-nav">
-        <div class="nav-links">
-            <a href="/">Home (Web)</a>
-            <a href="/admin/skills">Crud Skill</a>
-            <a href="/admin/projects">Crud Project</a>
+@section('content')
+<div class="rounded-2xl bg-[#111827] border border-white/5 p-6 mb-6">
+    <h2 class="text-sm font-bold uppercase tracking-wider text-green-400 mb-4">Tambah Skill Baru</h2>
+    <form action="{{ route('admin.skills.store') }}" method="POST" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
+        @csrf
+        <div>
+            <label class="block text-xs text-slate-400 mb-1.5">Nama Skill</label>
+            <input type="text" name="name" required class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-slate-200 focus:outline-none focus:border-green-500">
         </div>
-        <form action="/logout" method="POST">
-            @csrf
-            <button type="submit" class="logout-btn">Logout</button>
-        </form>
-    </nav>
-
-    <div class="container">
-        <h1>Kelola Data Skills</h1>
-
-        <div class="form-box">
-            <div class="form-title">Tambah Skill Baru</div>
-            <form action="/admin/skills/store" method="POST">
-                @csrf
-                <div class="form-group">
-                    <label>Nama Skill</label>
-                    <input type="text" name="name" required autocomplete="off">
-                </div>
-                <div class="form-group">
-                    <label>Kategori</label>
-                    <select name="category" required>
-                        <option value="Language">Language</option>
-                        <option value="Framework">Framework</option>
-                        <option value="Tools/Software">Tools/Software</option>
-                    </select>
-                </div>
-                <button type="submit" class="btn-submit">TAMBAH</button>
-            </form>
+        <div>
+            <label class="block text-xs text-slate-400 mb-1.5">Kategori</label>
+            <select name="category" required class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-slate-200 focus:outline-none focus:border-green-500">
+                <option value="Frontend">Frontend</option>
+                <option value="Backend">Backend</option>
+                <option value="UI/UX">UI/UX</option>
+                <option value="Language">Language</option>
+                <option value="Tools">Tools</option>
+                <option value="Framework">Framework</option>
+                <option value="Soft Skill">Soft Skill</option>
+            </select>
         </div>
+        <div>
+            <label class="block text-xs text-slate-400 mb-1.5">Tipe</label>
+            <select name="type" required class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-slate-200 focus:outline-none focus:border-green-500">
+                <option value="hard">Hard Skill</option>
+                <option value="soft">Soft Skill</option>
+            </select>
+        </div>
+        <div>
+            <label class="block text-xs text-slate-400 mb-1.5">Persentase (%)</label>
+            <input type="number" name="percentage" min="0" max="100" required class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-slate-200 focus:outline-none focus:border-green-500">
+        </div>
+        <button type="submit" class="px-4 py-2 rounded-lg bg-green-600 text-white text-sm font-bold hover:bg-green-500 transition">Tambah</button>
+    </form>
+</div>
 
-        <table>
-            <thead>
+<div class="rounded-2xl bg-[#111827] border border-white/5 overflow-hidden">
+    <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+            <thead class="bg-slate-900/60 text-green-400">
                 <tr>
-                    <th>Nama Skill</th>
-                    <th>Kategori</th>
-                    <th style="width: 150px;">Aksi</th>
+                    <th class="text-left px-4 py-3 font-bold">Nama Skill</th>
+                    <th class="text-left px-4 py-3 font-bold">Kategori</th>
+                    <th class="text-left px-4 py-3 font-bold">Tipe</th>
+                    <th class="text-left px-4 py-3 font-bold">Persentase</th>
+                    <th class="text-left px-4 py-3 font-bold">Aksi</th>
                 </tr>
             </thead>
-            <tbody>
-                @foreach($skills as $skill)
+            <tbody class="divide-y divide-white/5">
+                @forelse($skills as $skill)
                     <tr>
-                        <form action="/admin/skills/update/{{ $skill->id }}" method="POST">
+                        <form action="{{ route('admin.skills.update', $skill->id) }}" method="POST">
                             @csrf
-                            <td>
-                                <input type="text" name="name" value="{{ $skill->name }}" class="table-input" required autocomplete="off">
+                            <td class="px-4 py-3">
+                                <input type="text" name="name" value="{{ $skill->name }}" required class="w-full px-2.5 py-1.5 rounded-md bg-slate-900 border border-slate-700 text-sm text-slate-200 focus:outline-none focus:border-green-500">
                             </td>
-                            <td>
-                                <select name="category" class="table-select" required>
-                                    <option value="Language" {{ $skill->category == 'Language' ? 'selected' : '' }}>Language</option>
-                                    <option value="Framework" {{ $skill->category == 'Framework' ? 'selected' : '' }}>Framework</option>
-                                    <option value="Tools/Software" {{ $skill->category == 'Tools/Software' ? 'selected' : '' }}>Tools/Software</option>
+                            <td class="px-4 py-3">
+                                <select name="category" class="w-full px-2.5 py-1.5 rounded-md bg-slate-900 border border-slate-700 text-sm text-slate-200 focus:outline-none focus:border-green-500">
+                                    @foreach(['Frontend', 'Backend', 'UI/UX', 'Language', 'Tools', 'Framework', 'Soft Skill'] as $category)
+                                        <option value="{{ $category }}" {{ $skill->category === $category ? 'selected' : '' }}>{{ $category }}</option>
+                                    @endforeach
                                 </select>
                             </td>
-                            <td>
-                                <button type="submit" class="btn-save">Simpan</button>
-                                <a href="/admin/skills/delete/{{ $skill->id }}" class="btn-delete" onclick="return confirm('Hapus skill ini?')">Hapus</a>
+                            <td class="px-4 py-3">
+                                <select name="type" class="w-full px-2.5 py-1.5 rounded-md bg-slate-900 border border-slate-700 text-sm text-slate-200 focus:outline-none focus:border-green-500">
+                                    <option value="hard" {{ $skill->type === 'hard' ? 'selected' : '' }}>Hard</option>
+                                    <option value="soft" {{ $skill->type === 'soft' ? 'selected' : '' }}>Soft</option>
+                                </select>
+                            </td>
+                            <td class="px-4 py-3">
+                                <input type="number" name="percentage" min="0" max="100" value="{{ $skill->percentage }}" required class="w-24 px-2.5 py-1.5 rounded-md bg-slate-900 border border-slate-700 text-sm text-slate-200 focus:outline-none focus:border-green-500">
+                            </td>
+                            <td class="px-4 py-3">
+                                <div class="flex items-center gap-2">
+                                    <button type="submit" class="px-3 py-1.5 rounded-md bg-green-600 text-white text-xs font-bold hover:bg-green-500 transition">Simpan</button>
+                                    <a href="{{ route('admin.skills.delete', $skill->id) }}" onclick="return confirm('Hapus skill ini?')" class="px-3 py-1.5 rounded-md bg-red-500/10 text-red-400 text-xs font-bold hover:bg-red-500/20 transition">Hapus</a>
+                                </div>
                             </td>
                         </form>
                     </tr>
-                @endforeach
+                @empty
+                    <tr><td colspan="5" class="px-4 py-8 text-center text-slate-500">Belum ada skill.</td></tr>
+                @endforelse
             </tbody>
         </table>
     </div>
-
-</body>
-</html>
+</div>
+@endsection

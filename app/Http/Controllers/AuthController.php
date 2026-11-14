@@ -25,7 +25,7 @@ class AuthController extends Controller
         if ($user && \Hash::check($request->password, $user->password)) {
             Auth::login($user);
             $request->session()->regenerate();
-            return redirect('/admin/skills');
+            return redirect('/admin');
         }
 
         return back()->withErrors([

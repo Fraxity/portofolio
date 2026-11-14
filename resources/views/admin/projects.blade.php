@@ -1,131 +1,91 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>CRUD Projects</title>
-    <style>
-        body { background-color: #0b0f1a; color: white; font-family: sans-serif; margin: 0; padding: 0; }
-        
-        /* Navigasi Utama: Teks Putih Abu-abu, Hover Hijau */
-        .admin-nav { background-color: #111827; border-bottom: 2px solid #22c55e; padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; }
-        .nav-links { display: flex; gap: 25px; }
-        .nav-links a { color: #a1a1aa; font-weight: bold; text-decoration: none; font-size: 15px; }
-        .nav-links a:hover { color: #22c55e; }
-        .logout-btn { background: none; border: 1px solid #ef4444; color: #ef4444; padding: 5px 12px; border-radius: 4px; cursor: pointer; }
-        .logout-btn:hover { background-color: #ef4444; color: white; }
+@extends('layouts.admin')
 
-        .container { padding: 40px; max-w: 1100px; margin: 0 auto; }
-        h1 { color: #22c55e; margin-top: 0; }
-        
-        /* Form Box Tema Hijau */
-        .form-box { background-color: #111827; border: 1px solid #22c55e; padding: 20px; border-radius: 6px; margin-bottom: 30px; }
-        .form-title { font-weight: bold; color: #22c55e; margin-bottom: 15px; font-size: 14px; text-transform: uppercase; }
-        .form-group { margin-bottom: 15px; }
-        .form-group label { display: block; margin-bottom: 5px; font-size: 14px; color: #a1a1aa; }
-        .form-group input, .form-group textarea { width: 100%; padding: 8px; box-sizing: border-box; background-color: #1f2937; border: 1px solid #4b5563; color: white; border-radius: 4px; }
-        .form-group textarea { height: 60px; resize: none; }
-        .btn-submit { padding: 10px 20px; background-color: #22c55e; border: none; color: black; font-weight: bold; border-radius: 4px; cursor: pointer; width: 100%; }
-        .btn-submit:hover { background-color: #16a34a; }
+@section('title', 'Kelola Projects')
+@section('heading', 'Kelola Projects')
+@section('subheading', 'Tambah proyek baru dan kelola detail proyek yang sudah ada.')
 
-        /* Tabel Data Tema Hijau */
-        table { width: 100%; border-collapse: collapse; background-color: #111827; border: 1px solid #374151; }
-        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #374151; vertical-align: middle; }
-        th { background-color: #1f2937; color: #22c55e; }
-        
-        .table-input { width: 95%; padding: 6px; background-color: #1f2937; border: 1px solid #4b5563; color: white; border-radius: 4px; box-sizing: border-box; }
-        .table-textarea { width: 95%; height: 60px; padding: 6px; background-color: #1f2937; border: 1px solid #4b5563; color: white; border-radius: 4px; resize: none; box-sizing: border-box; }
-
-        .btn-save { background-color: #22c55e; border: none; color: black; padding: 6px 12px; font-weight: bold; border-radius: 4px; cursor: pointer; font-size: 12px; display: block; margin-bottom: 8px; width: 65px; text-align: center; }
-        .btn-save:hover { background-color: #16a34a; }
-        .btn-delete { color: #ef4444; text-decoration: none; font-weight: bold; font-size: 13px; display: block; padding-left: 5px; }
-        .btn-delete:hover { text-decoration: underline; }
-
-        .img-preview { width: 50px; height: 50px; object-fit: cover; border-radius: 4px; border: 1px solid #4b5563; display: block; margin-bottom: 5px; }
-    </style>
-</head>
-<body>
-
-    <nav class="admin-nav">
-        <div class="nav-links">
-            <a href="/">Home (Web)</a>
-            <a href="/admin/skills">Crud Skill</a>
-            <a href="/admin/projects">Crud Project</a>
+@section('content')
+<div class="rounded-2xl bg-[#111827] border border-white/5 p-6 mb-6">
+    <h2 class="text-sm font-bold uppercase tracking-wider text-green-400 mb-4">Tambah Proyek Baru</h2>
+    <form action="{{ route('admin.projects.store') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
+        @csrf
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+                <label class="block text-xs text-slate-400 mb-1.5">Judul Proyek *</label>
+                <input type="text" name="title" required class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-slate-200 focus:outline-none focus:border-green-500">
+            </div>
+            <div>
+                <label class="block text-xs text-slate-400 mb-1.5">Peran dalam Proyek</label>
+                <input type="text" name="role" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-slate-200 focus:outline-none focus:border-green-500">
+            </div>
+            <div class="sm:col-span-2">
+                <label class="block text-xs text-slate-400 mb-1.5">Deskripsi Singkat *</label>
+                <textarea name="description" rows="2" required class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-slate-200 focus:outline-none focus:border-green-500 resize-none"></textarea>
+            </div>
+            <div>
+                <label class="block text-xs text-slate-400 mb-1.5">Permasalahan yang Diselesaikan</label>
+                <textarea name="problem" rows="2" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-slate-200 focus:outline-none focus:border-green-500 resize-none"></textarea>
+            </div>
+            <div>
+                <label class="block text-xs text-slate-400 mb-1.5">Tujuan Proyek</label>
+                <textarea name="goal" rows="2" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-slate-200 focus:outline-none focus:border-green-500 resize-none"></textarea>
+            </div>
+            <div>
+                <label class="block text-xs text-slate-400 mb-1.5">Teknologi (pisahkan dengan koma)</label>
+                <input type="text" name="tech_stack" placeholder="Laravel, MySQL, Tailwind" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-slate-200 focus:outline-none focus:border-green-500">
+            </div>
+            <div>
+                <label class="block text-xs text-slate-400 mb-1.5">Fitur-Fitur (satu per baris)</label>
+                <textarea name="features" rows="2" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-slate-200 focus:outline-none focus:border-green-500 resize-none"></textarea>
+            </div>
+            <div>
+                <label class="block text-xs text-slate-400 mb-1.5">Link Demo</label>
+                <input type="text" name="demo_link" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-slate-200 focus:outline-none focus:border-green-500">
+            </div>
+            <div>
+                <label class="block text-xs text-slate-400 mb-1.5">Link GitHub</label>
+                <input type="text" name="github_link" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-slate-200 focus:outline-none focus:border-green-500">
+            </div>
+            <div>
+                <label class="block text-xs text-slate-400 mb-1.5">Dokumentasi Proses</label>
+                <textarea name="documentation" rows="2" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-slate-200 focus:outline-none focus:border-green-500 resize-none"></textarea>
+            </div>
+            <div>
+                <label class="block text-xs text-slate-400 mb-1.5">Detail Proyek</label>
+                <textarea name="detail" rows="2" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-slate-200 focus:outline-none focus:border-green-500 resize-none"></textarea>
+            </div>
+            <div>
+                <label class="block text-xs text-slate-400 mb-1.5">Feedback Pengguna</label>
+                <textarea name="user_feedback" rows="2" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-slate-200 focus:outline-none focus:border-green-500 resize-none"></textarea>
+            </div>
+            <div>
+                <label class="block text-xs text-slate-400 mb-1.5">Upload Gambar Proyek *</label>
+                <input type="file" name="image" accept="image/*" required class="w-full text-xs text-slate-400 file:mr-3 file:px-3 file:py-2 file:rounded-lg file:border-0 file:bg-green-600 file:text-white file:text-xs file:font-bold">
+            </div>
         </div>
-        <form action="/logout" method="POST">
-            @csrf
-            <button type="submit" class="logout-btn">Logout</button>
-        </form>
-    </nav>
-
-    <div class="container">
-        <h1>Kelola Data Projects</h1>
-
-        <div class="form-box">
-            <div class="form-title">Tambah Proyek Baru</div>
-            <form action="/admin/projects/store" method="POST" enctype="multipart/form-data">
-                @csrf
-                <div class="form-group">
-                    <label>Judul Proyek (Title)</label>
-                    <input type="text" name="title" required autocomplete="off">
-                </div>
-                <div class="form-group">
-                    <label>Deskripsi</label>
-                    <textarea name="description" required></textarea>
-                </div>
-                <div class="form-group">
-                    <label>Upload Gambar Proyek</label>
-                    <input type="file" name="image" required accept="image/*">
-                </div>
-                <div class="form-group">
-                    <label>Link GitHub</label>
-                    <input type="url" name="github_link" autocomplete="off">
-                </div>
-                <button type="submit" class="btn-submit">TAMBAH PROYEK</button>
-            </form>
+        <div class="flex justify-end">
+            <button type="submit" class="px-5 py-2.5 rounded-lg bg-green-600 text-white text-sm font-bold hover:bg-green-500 transition">Tambah Proyek</button>
         </div>
+    </form>
+</div>
 
-        <table>
-            <thead>
-                <tr>
-                    <th style="width: 20%;">Judul Proyek</th>
-                    <th style="width: 35%;">Deskripsi</th>
-                    <th style="width: 20%;">Gambar</th>
-                    <th style="width: 15%;">Link GitHub</th>
-                    <th style="width: 10%;">Aksi</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach($projects as $project)
-                    <tr>
-                        <form action="/admin/projects/update/{{ $project->id }}" method="POST" enctype="multipart/form-data">
-                            @csrf
-                            <td>
-                                <input type="text" name="title" value="{{ $project->title }}" class="table-input" required autocomplete="off">
-                            </td>
-                            <td>
-                                <textarea name="description" class="table-textarea" required>{{ $project->description }}</textarea>
-                            </td>
-                            <td>
-                                @if($project->image && file_exists(storage_path('app/public/assets/img/' . $project->image)))
-                                    <img src="{{ asset('storage/assets/img/' . $project->image) }}" class="img-preview" alt="Preview">
-                                @else
-                                    <span style="font-size: 11px; color: #a1a1aa; display:block;">No image</span>
-                                @endif
-                                <input type="file" name="image" class="table-input" accept="image/*" style="font-size: 11px; padding: 2px;">
-                            </td>
-                            <td>
-                                <input type="text" name="github_link" value="{{ $project->github_link }}" class="table-input" autocomplete="off">
-                            </td>
-                            <td>
-                                <button type="submit" class="btn-save">Simpan</button>
-                                <a href="/admin/projects/delete/{{ $project->id }}" class="btn-delete" onclick="return confirm('Hapus proyek ini?')">Hapus</a>
-                            </td>
-                        </form>
-                    </tr>
-                @endforeach
-            </tbody>
-        </table>
-    </div>
-
-</body>
-</html>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+    @forelse($projects as $project)
+        <div class="rounded-2xl bg-[#111827] border border-white/5 overflow-hidden">
+            <img src="{{ $project->image_url }}" alt="{{ $project->title }}" class="w-full h-40 object-cover">
+            <div class="p-5">
+                <h3 class="font-bold text-white">{{ $project->title }}</h3>
+                <p class="text-xs text-slate-500 mt-1 line-clamp-2">{{ $project->description }}</p>
+                <p class="text-[11px] text-slate-500 mt-2">{{ $project->tech_stack ?: 'Tanpa teknologi tercatat' }}</p>
+                <div class="flex items-center gap-2 mt-4">
+                    <a href="{{ route('admin.projects.edit', $project->id) }}" class="px-3 py-1.5 rounded-md bg-green-600 text-white text-xs font-bold hover:bg-green-500 transition">Edit</a>
+                    <a href="{{ route('projects.show', $project) }}" target="_blank" class="px-3 py-1.5 rounded-md bg-slate-700 text-slate-200 text-xs font-bold hover:bg-slate-600 transition">Lihat</a>
+                    <a href="{{ route('admin.projects.delete', $project->id) }}" onclick="return confirm('Hapus proyek ini?')" class="px-3 py-1.5 rounded-md bg-red-500/10 text-red-400 text-xs font-bold hover:bg-red-500/20 transition">Hapus</a>
+                </div>
+            </div>
+        </div>
+    @empty
+        <div class="md:col-span-2 xl:col-span-3 rounded-2xl bg-[#111827] border border-white/5 p-8 text-center text-slate-500">Belum ada proyek.</div>
+    @endforelse
+</div>
+@endsection
